@@ -4,35 +4,205 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Privacy Policy – Choo Choo Crowd</title>
+<meta name="description" content="Privacy policy of Choo Choo Crowd, the train station puzzle game by HabSolutions.">
+<link rel="icon" href="icon.webp">
 <style>
-body { font-family: sans-serif; margin: 20px auto; max-width: 720px; padding: 0 20px; line-height: 1.6; color: #333; background: #fff; overflow-wrap: anywhere; }
-h1 { color: #3E9C97; font-size: 1.6em; }
-h2 { color: #2B3040; font-size: 1.15em; margin-top: 1.4em; }
-small { color: #777; }
+:root {
+  --teal: #3E9C97; --teal-dark: #2B726E; --sun: #F2B33D; --red: #D9604C; --green: #62B24E; --blue: #4A86D8;
+  --ink: #2B3040; --muted: #6B7285; --cream: #FFF8EC; --sand: #F3E3C3; --line: #E6D6B6;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  color: var(--ink); background: var(--cream); line-height: 1.65; overflow-x: hidden;
+}
+
+/* ---------- hero ---------- */
+.hero {
+  position: relative; padding: 44px 20px 150px; text-align: center; color: #fff;
+  background: radial-gradient(circle at 50% 0%, #5CC4BE 0%, var(--teal) 45%, var(--teal-dark) 100%);
+  overflow: hidden;
+}
+.hero::before {                     /* soft light rays */
+  content: ""; position: absolute; inset: -50%;
+  background: repeating-conic-gradient(from 0deg at 50% 30%, rgba(255,255,255,.07) 0 8deg, transparent 8deg 20deg);
+  animation: spin 60s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+.hero > * { position: relative; }
+.icon {
+  width: 104px; height: 104px; border-radius: 26px; display: block; margin: 0 auto 16px;
+  box-shadow: 0 10px 30px rgba(0,0,0,.25), 0 0 0 4px rgba(255,255,255,.6);
+}
+.hero h1 { margin: 0; font-size: clamp(1.9rem, 6vw, 2.8rem); font-weight: 900; letter-spacing: .5px; text-shadow: 0 3px 0 rgba(0,0,0,.18); }
+.hero p { margin: 6px 0 0; opacity: .92; font-size: 1.05rem; }
+.pill {
+  display: inline-block; margin-top: 14px; padding: 6px 14px; border-radius: 999px;
+  background: rgba(255,255,255,.18); font-size: .85rem; font-weight: 600; backdrop-filter: blur(4px);
+}
+
+/* the train that runs across the bottom of the hero */
+.rail { position: absolute; left: 0; right: 0; bottom: 34px; height: 70px; }
+.rail .track {
+  position: absolute; left: 0; right: 0; bottom: 6px; height: 8px;
+  background: repeating-linear-gradient(90deg, #7A5A3A 0 10px, transparent 10px 26px);
+}
+.rail .track::before, .rail .track::after {
+  content: ""; position: absolute; left: 0; right: 0; height: 3px; background: #C9D2DA;
+}
+.rail .track::before { top: -2px; } .rail .track::after { bottom: -2px; }
+.train { position: absolute; bottom: 12px; left: 0; animation: ride 14s linear infinite; animation-delay: -5s; }
+@keyframes ride { from { transform: translateX(-560px); } to { transform: translateX(110vw); } }
+@media (prefers-reduced-motion: reduce) { .train, .hero::before { animation: none; } .train { left: 20px; } }
+
+/* ---------- quick facts ---------- */
+main { max-width: 760px; margin: -26px auto 0; padding: 0 18px 40px; position: relative; }
+.facts {
+  display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px;
+  background: #fff; border-radius: 22px; padding: 16px; box-shadow: 0 12px 30px rgba(43,48,64,.12);
+}
+.fact { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 14px; background: var(--cream); font-weight: 700; font-size: .92rem; }
+.fact .dot { flex: none; width: 34px; height: 34px; border-radius: 10px; display: grid; place-items: center; color: #fff; font-size: 1.05rem; }
+
+@media (min-width: 720px) { .facts { grid-template-columns: repeat(4, 1fr); } }
+
+/* ---------- the line: each section is a station stop ---------- */
+.line { position: relative; margin-top: 34px; padding-left: 38px; }
+.line::before {
+  content: ""; position: absolute; left: 13px; top: 8px; bottom: 8px; width: 6px; border-radius: 3px;
+  background: repeating-linear-gradient(180deg, var(--teal) 0 18px, #8CCBC7 18px 26px);
+}
+.stop { position: relative; margin-bottom: 18px; }
+.stop::before {                      /* the station dot */
+  content: ""; position: absolute; left: -34px; top: 18px; width: 18px; height: 18px; border-radius: 50%;
+  background: #fff; border: 5px solid var(--c, var(--teal)); box-shadow: 0 2px 0 rgba(0,0,0,.12);
+}
+.card {
+  background: #fff; border-radius: 18px; padding: 16px 20px; border: 1px solid var(--line);
+  box-shadow: 0 4px 0 var(--line); transition: transform .15s ease;
+}
+.card:hover { transform: translateY(-2px); }
+.card h2 { margin: 0 0 4px; font-size: 1.12rem; display: flex; align-items: center; gap: 8px; }
+.card h2 .tag {
+  font-size: .68rem; font-weight: 800; letter-spacing: .6px; color: #fff; padding: 2px 8px; border-radius: 6px;
+  background: var(--c, var(--teal));
+}
+.card p { margin: 6px 0 0; color: #444B5C; }
+a { color: var(--teal-dark); font-weight: 600; }
+
+footer { text-align: center; color: var(--muted); font-size: .85rem; padding: 10px 20px 40px; }
+footer b { color: var(--ink); }
 </style>
 </head>
 <body>
-<h1>Privacy Policy</h1>
-<small>Last updated: <bdi>2026-12-21</bdi></small>
-<h2>Summary</h2>
-<p>Choo Choo Crowd is a train station puzzle game for teens and adults, made by HabSolutions. We do not ask for your email address, photos or contacts, and the game has no accounts or chat.</p>
-<h2>What is saved on the device</h2>
-<p>Your progress (levels, stars, coins, helpers, daily gifts), your profile (the player name you type, avatar and frame) and settings (music, sounds, vibration) are saved only on your device. We do not receive this information.</p>
-<h2>Advertising</h2>
-<p>The game shows ads provided by Google AdMob: short full-screen ads between some levels, and optional video ads that you choose to watch for coins or a free helper. Google may use the advertising ID, the IP address and device information to show ads, measure them and prevent fraud. In the European Economic Area, the United Kingdom, Switzerland and some US states, the game asks for your consent first through Google's consent message; you can change your choice at any time in Settings &gt; Privacy options. You can also reset or delete the advertising ID in your device settings. Google's privacy policy: policies.google.com/privacy.</p>
-<h2>In-app purchases</h2>
-<p>You can buy coin packs, bundles and "No ads" through Google Play. Payments are handled entirely by Google; we never see your payment details. Google tells the game only which item was bought, so it can be delivered and restored on a new device.</p>
-<h2>Notifications</h2>
-<p>If you allow it, the game sometimes shows a reminder on your device (for example when your daily gift is ready). These reminders are made on the device itself; nothing is sent to us. You can turn them off at any time in your device settings.</p>
-<h2>Internet</h2>
-<p>The game uses the internet only for ads and purchases, and the puzzles work offline. The game does not use the microphone, camera or location.</p>
-<h2>Deleting your data</h2>
-<p>You can delete everything saved by the game by uninstalling it or by clearing its data in the device settings.</p>
-<h2>Children</h2>
-<p>Choo Choo Crowd is not made for children under 13 and we do not knowingly collect information from them.</p>
-<h2>Changes</h2>
-<p>If this policy changes, the new version will be published here with a new date.</p>
-<h2>Contact</h2>
-<p>For any question or request about privacy, write to othday.contact@gmail.com.</p>
+
+<header class="hero">
+  <img class="icon" src="icon.webp" alt="Choo Choo Crowd icon" width="104" height="104">
+  <h1>Privacy Policy</h1>
+  <p>Choo Choo Crowd · train station puzzle</p>
+  <span class="pill">Last updated: 21 December 2026</span>
+
+  <div class="rail" aria-hidden="true">
+    <div class="track"></div>
+    <svg class="train" width="540" height="58" viewBox="0 0 540 58">
+      <!-- wagons, each a colour of the crowd -->
+      <g>
+        <rect x="0" y="10" width="96" height="34" rx="8" fill="#4A86D8"/><rect x="0" y="36" width="96" height="8" rx="4" fill="#3A6CB0"/>
+        <rect x="10" y="17" width="16" height="12" rx="3" fill="#DDEBFF"/><rect x="32" y="17" width="16" height="12" rx="3" fill="#DDEBFF"/><rect x="54" y="17" width="16" height="12" rx="3" fill="#DDEBFF"/><rect x="76" y="17" width="12" height="12" rx="3" fill="#DDEBFF"/>
+        <circle cx="22" cy="48" r="7" fill="#2B3040"/><circle cx="74" cy="48" r="7" fill="#2B3040"/>
+      </g>
+      <g transform="translate(104 0)">
+        <rect x="0" y="10" width="96" height="34" rx="8" fill="#62B24E"/><rect x="0" y="36" width="96" height="8" rx="4" fill="#4C9139"/>
+        <rect x="10" y="17" width="16" height="12" rx="3" fill="#E6F7DF"/><rect x="32" y="17" width="16" height="12" rx="3" fill="#E6F7DF"/><rect x="54" y="17" width="16" height="12" rx="3" fill="#E6F7DF"/><rect x="76" y="17" width="12" height="12" rx="3" fill="#E6F7DF"/>
+        <circle cx="22" cy="48" r="7" fill="#2B3040"/><circle cx="74" cy="48" r="7" fill="#2B3040"/>
+      </g>
+      <g transform="translate(208 0)">
+        <rect x="0" y="10" width="96" height="34" rx="8" fill="#F2B33D"/><rect x="0" y="36" width="96" height="8" rx="4" fill="#CF9425"/>
+        <rect x="10" y="17" width="16" height="12" rx="3" fill="#FFF3D6"/><rect x="32" y="17" width="16" height="12" rx="3" fill="#FFF3D6"/><rect x="54" y="17" width="16" height="12" rx="3" fill="#FFF3D6"/><rect x="76" y="17" width="12" height="12" rx="3" fill="#FFF3D6"/>
+        <circle cx="22" cy="48" r="7" fill="#2B3040"/><circle cx="74" cy="48" r="7" fill="#2B3040"/>
+      </g>
+      <g transform="translate(312 0)">
+        <rect x="0" y="10" width="96" height="34" rx="8" fill="#D9604C"/><rect x="0" y="36" width="96" height="8" rx="4" fill="#B24A39"/>
+        <rect x="10" y="17" width="16" height="12" rx="3" fill="#FFE2DC"/><rect x="32" y="17" width="16" height="12" rx="3" fill="#FFE2DC"/><rect x="54" y="17" width="16" height="12" rx="3" fill="#FFE2DC"/><rect x="76" y="17" width="12" height="12" rx="3" fill="#FFE2DC"/>
+        <circle cx="22" cy="48" r="7" fill="#2B3040"/><circle cx="74" cy="48" r="7" fill="#2B3040"/>
+      </g>
+      <!-- the engine: navy body, yellow nose -->
+      <g transform="translate(416 0)">
+        <path d="M0 10 H70 Q118 12 122 40 V44 H0 Z" fill="#26305A"/>
+        <path d="M84 12 Q118 16 122 40 V44 H96 Q96 24 84 12 Z" fill="#F2C230"/>
+        <rect x="60" y="15" width="30" height="13" rx="4" fill="#BFD8F2"/>
+        <rect x="10" y="17" width="16" height="12" rx="3" fill="#BFD8F2"/><rect x="32" y="17" width="16" height="12" rx="3" fill="#BFD8F2"/>
+        <rect x="0" y="34" width="122" height="4" fill="#F2C230"/>
+        <circle cx="116" cy="36" r="3" fill="#FFF7C2"/>
+        <circle cx="22" cy="48" r="7" fill="#2B3040"/><circle cx="80" cy="48" r="7" fill="#2B3040"/>
+      </g>
+    </svg>
+  </div>
+</header>
+
+<main>
+  <section class="facts" aria-label="In short">
+    <div class="fact"><span class="dot" style="background:var(--teal)">✓</span>No account, no email</div>
+    <div class="fact"><span class="dot" style="background:var(--green)">⌂</span>Progress stays on your phone</div>
+    <div class="fact"><span class="dot" style="background:var(--sun)">▶</span>Ads by Google AdMob</div>
+    <div class="fact"><span class="dot" style="background:var(--red)">⦸</span>No camera, mic or location</div>
+  </section>
+
+  <div class="line">
+    <section class="stop" style="--c:var(--teal)"><div class="card">
+      <h2><span class="tag">STOP 1</span>Summary</h2>
+      <p>Choo Choo Crowd is a train station puzzle game for teens and adults, made by HabSolutions. We do not ask for your email address, photos or contacts, and the game has no accounts or chat.</p>
+    </div></section>
+
+    <section class="stop" style="--c:var(--green)"><div class="card">
+      <h2><span class="tag">STOP 2</span>What is saved on your device</h2>
+      <p>Your progress (levels, stars, coins, helpers, daily gifts), your profile (the player name you type, avatar and frame) and settings (music, sounds, vibration) are saved only on your device. We do not receive this information.</p>
+    </div></section>
+
+    <section class="stop" style="--c:var(--sun)"><div class="card">
+      <h2><span class="tag">STOP 3</span>Advertising</h2>
+      <p>The game shows ads provided by Google AdMob: short full-screen ads between some levels, and optional video ads that you choose to watch for coins or a free helper. Google may use the advertising ID, the IP address and device information to show ads, measure them and prevent fraud.</p>
+      <p>In the European Economic Area, the United Kingdom, Switzerland and some US states, the game asks for your consent first through Google's consent message. You can change your choice at any time in <b>Settings › Privacy options</b>. You can also reset or delete the advertising ID in your device settings. Google's privacy policy: <a href="https://policies.google.com/privacy">policies.google.com/privacy</a>.</p>
+    </div></section>
+
+    <section class="stop" style="--c:var(--blue)"><div class="card">
+      <h2><span class="tag">STOP 4</span>In-app purchases</h2>
+      <p>You can buy coin packs, bundles and "No ads" through Google Play. Payments are handled entirely by Google; we never see your payment details. Google tells the game only which item was bought, so it can be delivered and restored on a new device.</p>
+    </div></section>
+
+    <section class="stop" style="--c:var(--red)"><div class="card">
+      <h2><span class="tag">STOP 5</span>Notifications</h2>
+      <p>If you allow it, the game sometimes shows a reminder on your device, for example when your daily gift is ready. These reminders are made on the device itself; nothing is sent to us. You can turn them off at any time in your device settings.</p>
+    </div></section>
+
+    <section class="stop" style="--c:var(--teal)"><div class="card">
+      <h2><span class="tag">STOP 6</span>Internet</h2>
+      <p>The game uses the internet only for ads and purchases; the puzzles work offline. The game does not use the microphone, camera or location.</p>
+    </div></section>
+
+    <section class="stop" style="--c:var(--green)"><div class="card">
+      <h2><span class="tag">STOP 7</span>Deleting your data</h2>
+      <p>You can delete everything saved by the game by uninstalling it or by clearing its data in the device settings.</p>
+    </div></section>
+
+    <section class="stop" style="--c:var(--sun)"><div class="card">
+      <h2><span class="tag">STOP 8</span>Children</h2>
+      <p>Choo Choo Crowd is not made for children under 13, and we do not knowingly collect information from them.</p>
+    </div></section>
+
+    <section class="stop" style="--c:var(--blue)"><div class="card">
+      <h2><span class="tag">STOP 9</span>Changes</h2>
+      <p>If this policy changes, the new version will be published here with a new date.</p>
+    </div></section>
+
+    <section class="stop" style="--c:var(--red)"><div class="card">
+      <h2><span class="tag">LAST STOP</span>Contact</h2>
+      <p>For any question or request about privacy, write to <a href="mailto:othday.contact@gmail.com">othday.contact@gmail.com</a>.</p>
+    </div></section>
+  </div>
+</main>
+
+<footer>© 2026 <b>HabSolutions</b> · Choo Choo Crowd</footer>
 </body>
 </html>
